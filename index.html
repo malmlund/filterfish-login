@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FilterFish login</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;margin:3em 1.5em;color:#234;text-align:center}</style>
+</head>
+<body>
+<p id="msg">Sender dig tilbage til FilterFish ...</p>
+<script>
+  // Withings sender login-svaret (code, state eller error) hertil. Siden sender det straks
+  // videre til FilterFish-appen på telefonen. Siden gemmer og sender intet andetsteds hen.
+  var q = location.search;
+  if (/[?&](code|error)=/.test(q)) {
+    location.replace("filterfish://withings" + q);
+  } else {
+    document.getElementById("msg").textContent =
+      "Her sender Withings dig tilbage til FilterFish-appen efter login.";
+  }
+</script>
+</body>
+</html>
